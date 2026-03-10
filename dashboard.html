@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- tail wind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- bootstrap -->
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<title>Budget Calculator</title>
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="max-w-6xl mx-auto p-6">
+
+   
+
+    <div    class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">Budget Calculator</h1>
+    <button class="transform-gpu rounded-full bg-gradient-to-r from-blue-500 to-purple-500 px-8 py-4 font-bold text-white transition-transform hover:-translate-y-1 hover:shadow-lg" onclick="logout()">
+            Logout
+            </button>
+
+             
+            </div>
+
+
+            <!-- Balence section-->
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+
+            <div class="bg-green-500 text-white rounded-xl p-6 text-center shadow">
+                    <h3 class="text-lg">Balance</h3>
+                    <h2 class="text-3xl font-bold mt-2" id="balanceAmount"></h2>
+                    </div>
+
+                    <div class="bg-red-500 text-white rounded-xl p-6 text-center shadow">
+                    <h3 class="text-lg">Spent</h3>
+                    <h2 class="text-3xl font-bold mt-2" id="spentAmount"></h2>
+                    </div>
+
+                    </div>
+
+
+          
+
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+
+            <!-- Add income Section -->
+
+            <div class="bg-white rounded-xl shadow p-6">
+
+            <h3 class="text-xl font-semibold mb-4 text-green-600">Add Income</h3>
+            <label class="text-sm text-gray-600">Income Source</label>
+                    <input
+                    type=""
+                    id="incomeType"
+                    placeholder="Eg:Salary"
+                    class="w-full border rounded-lg p-2 mb-3"
+                    />
+
+                    <input
+                    type="number"
+                    id="Amount"
+                    placeholder="Enter Amount"
+                    class="w-full border rounded-lg p-2 mb-3"
+                    />
+
+                    <button
+                    onclick="addMoney()"
+                    class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600  hover:-translate-y-1 hover:shadow-lg">Add Income
+                    </button>
+
+            </div>
+
+
+            <!-- Expense section -->
+
+            <div class="bg-white rounded-xl shadow p-6">
+
+            <h3 class="text-xl font-semibold mb-4 text-red-600 ">Add Expense</h3>
+
+            <label class="text-sm text-gray-600">Expense Type</label>
+
+            <input
+            type=""
+            id="expenseType"
+            placeholder="eg:food"
+            class="w-full border rounded-lg p-2 mb-3"
+            />
+
+            <input
+            type="number"
+            id="examount"
+            placeholder="Enter Amount"
+            class="w-full border rounded-lg p-2 mb-3"
+            />
+
+            <button
+            onclick="addexpense()"
+            class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 hover:-translate-y-1 hover:shadow-lg">Add Expense
+            </button>
+
+        </div>
+
+    </div>
+
+
+<!-- tables -->
+
+<div class="grid md:grid-cols-2 gap-6">
+
+<!-- income history -->
+
+        <div class="bg-white shadow rounded-xl p-6">
+
+        <h3 class="text-green-600 text-lg font-semibold mb-4 text-center">
+        Income History
+        </h3>
+
+        <table class="w-full text-center border">
+
+        <thead class="bg-green-100">
+        <tr>
+        <th class="p-2">Source</th>
+        <th class="p-2">Amount</th>
+        <th class="p-2">Total Balance</th>
+        </tr>
+        </thead>
+
+        <tbody id="incomeTable"></tbody>
+
+        </table>
+
+        </div>
+
+
+        <!-- Expense history -->
+
+        <div class="bg-white shadow rounded-xl p-6">
+
+        <h3 class="text-red-600 text-lg font-semibold mb-4 text-center">
+        Expense History
+        </h3>
+
+        <table class="w-full text-center border">
+
+        <thead class="bg-red-100">
+        <tr>
+        <th class="p-2">Source</th>
+        <th class="p-2">Amount</th>
+        <th class="p-2">Remanining Balance</th>
+        </tr>
+        </thead>
+
+        <tbody id="expenseTable"></tbody>
+
+        </table>
+
+        </div>
+
+    </div>
+
+</div>
+        <script>
+            let balance = 0;
+            let spent =0;
+
+            function addMoney() {
+    const amountInput=document.getElementById("Amount")
+    const incomeType=document.getElementById("incomeType")
+    const amount=Number(amountInput.value);
+
+    const incomeadd={
+        amount:amount,
+        type:incomeType.value
+    }
+    balance = balance + amount;
+    localStorage.setItem(incomeadd.type, JSON.stringify(incomeadd));
+    document.getElementById("balanceAmount").innerText = balance + " Rs";
+     incomeTable.innerHTML += `
+        <tr>
+            <td>${incomeType.value}</td>
+            <td class="text-success">+${amount}</td>
+            <td>${balance} Rs</td>
+        </tr>
+    `;
+
+    amountInput.value = "";
+  
+   
+}
+   function addexpense() {
+
+    const examountInput=document.getElementById("examount")
+    const expenseType=document.getElementById("expenseType")
+    const examount=Number(examountInput.value)
+    const expenseadd={
+        examount:examount,
+        etype:expenseType.value
+    }
+    localStorage.setItem(expenseadd.etype, JSON.stringify(expenseadd));
+    spent = spent+examount;
+    balance = balance-examount;
+    document.getElementById("balanceAmount").innerText = balance + " Rs";
+    document.getElementById("spentAmount").innerText = spent + " Rs";
+    expenseTable.innerHTML += `
+        <tr>
+            <td>${expenseType.value}</td>
+            <td class="text-danger">-${examount}</td>
+            <td>${balance} Rs</td>
+        </tr>
+    `;
+    examountInput.value = "";
+   
+}
+
+    function logout(){
+        window.location.href = "index.html";
+    }
+        </script>
+</body>
+</html>
+
+    
+</body>
+</html>
